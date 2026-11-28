@@ -1,14 +1,102 @@
-# ShopSphere Data Engineering Case Study
+# ShopSphere | Data Engineering Projects
 
-This repository is a local batch data engineering case study. ShopSphere is a fictional e-commerce company with data spread across PostgreSQL, MongoDB, and a third-party logistics API. The job is to build Python pipelines that stage raw data in MinIO, transform it, and load analytical tables into a PostgreSQL warehouse.
+## Overview
 
-The infrastructure and source data are provided. The Python pipeline side is intentionally not scaffolded; the mentee is expected to create that structure themselves.
+ShopSphere is a data engineering project focused on designing, building, and managing reliable, containerised data pipelines.
 
-## Architecture
+The repository contains two distinct data engineering implementations, each addressing different pipeline orchestration, data integration, and workflow management challenges.
 
-PostgreSQL, MongoDB, and the SwiftDrop FastAPI service act as source systems. The mentee-created Python pipelines should extract from those systems, write raw data to MinIO, write processed data back to MinIO, and load the PostgreSQL warehouse.
+The projects demonstrate practical experience in building modular Python pipelines, containerisation with Docker, multi-source data ingestion, data transformation, object storage, analytical warehouse loading, workflow tracking, and failure recovery.
 
-See [docs/architecture.md](docs/architecture.md) for the full diagram and explanation.
+Both implementations use a locally containerised environment to simulate real-world data engineering workflows.
+
+---
+## Projects
+
+### 1. ShopSphere Multi-Source ETL Data Pipeline
+
+ShopSphere is a batch ETL pipeline designed to consolidate data from three heterogeneous source systems into a centralised PostgreSQL analytical warehouse.
+
+The pipeline integrates data from:
+* PostgreSQL: Relational data from an e-commerce transactional database.
+* MongoDB: Event-based and document-oriented data.
+* SwiftDrop REST API: External logistics and delivery data.
+
+The pipeline follows an Extract → Transform → Load architecture, using MinIO, an S3-compatible object storage solution, as an intermediate staging layer between processing stages.
+
+Extracted source data is first persisted in MinIO before being transformed and prepared for loading into the analytical warehouse.
+
+A control schema tracks pipeline execution and processing states, supporting execution monitoring, incremental processing, and safe recovery after failures.
+
+Key Engineering Concepts:
+* Multi-source data ingestion.
+* Batch ETL pipeline development.
+* Integration of relational, document-oriented, and REST API data sources.
+* MinIO object storage and data staging.
+* Data transformation and warehouse loading.
+* Pipeline execution tracking and control tables.
+* Watermark management and failure recovery.
+
+Detailed Documentation: [`ShopSphere ETL Pipeline`](pipeline/postgres_pipeline/README.md)
+
+### 2. Multi-Pipeline Docker Execution Framework
+
+This implementation explores how multiple independent data pipelines can be packaged and executed through a single Docker image.
+
+Rather than maintaining separate Docker images for individual pipelines, the framework uses a shared container image to execute different pipelines based on the arguments passed at runtime.
+
+Each pipeline is independently structured and manages its own end-to-end execution lifecycle, including:
+* Extraction: Retrieving data from source systems.
+* Staging: Persisting extracted data for subsequent processing.
+* Transformation: Applying the required data processing and transformation logic.
+* Loading: Loading processed data into the target destination.
+* Watermark Tracking: Maintaining processing checkpoints to manage incremental execution.
+* Control-Table Logging: Recording pipeline execution details and processing states for tracking and monitoring.
+
+The Docker image uses entrypoint.sh as its entry point, allowing pipeline-specific arguments supplied through docker run to determine which pipeline is executed.
+
+Key Engineering Concepts:
+* Docker image design and containerisation.
+* Modular and reusable pipeline architecture.
+* Runtime argument handling.
+* Independent pipeline execution.
+* Incremental data processing and watermark management.
+* Pipeline execution tracking and control-table management.
+
+Detailed Documentation: [`Multi-Pipeline Implementation`](pipeline/README.md)
+
+---
+## Architecture and Infrastructure
+
+The project uses Docker Compose to provision and manage the local infrastructure and supporting services.
+
+The environment includes:
+
+Component | Purpose
+PostgreSQL | Source transactional database and analytical warehouse
+MongoDB | Document-oriented source data
+FastAPI | Mock SwiftDrop logistics API
+MinIO | S3-compatible object storage and data staging
+Python | Pipeline development and data processing
+Docker | Application containerisation
+Docker Compose | Local infrastructure orchestration
+
+
+```mermaid
+flowchart LR
+    PG[(PostgreSQL Source)]
+    MG[(MongoDB Source)]
+    API[SwiftDrop FastAPI]
+    PIPE[Python Pipelines]
+    LAKE[(MinIO Data Lake)]
+    WH[(PostgreSQL Warehouse)]
+    PG --> PIPE
+    MG --> PIPE
+    API --> PIPE
+    PIPE --> LAKE
+    LAKE --> PIPE
+    PIPE --> WH
+```
 
 ## Prerequisites
 
@@ -85,23 +173,17 @@ docker compose up -d --build
 docker compose up --build pipeline
 ```
 
-## Files You Should Create Or Modify
+## Engineering Focus
 
-You are expected to create your own Python pipeline structure, tests, Docker image, and CI/CD workflow. No starter pipeline files are provided.
+These implementations demonstrate practical application of core data engineering principles, including:
+* Building modular, maintainable, and reusable data pipelines.
+* Containerising pipeline workloads for consistent execution.
+* Integrating data from heterogeneous source systems.
+* Implementing staged data processing and analytical data loading.
+* Managing incremental processing through watermarks.
+* Tracking pipeline execution and supporting recovery from failures.
+* Separating pipeline logic from infrastructure configuration.
 
-You should also update:
 
-- `docs/` for your design notes and final documentation
-- `README.md` to document your completed pipeline behavior
-
-Infrastructure files under `infrastructure/` and service definitions in `docker-compose.yml` should normally remain unchanged unless you document a clear reason.
-
-
-## Assignment Documentation
-
-This repository contains two assignments, each with its own detailed documentation.
-
-* **Assignment 1:** See [`pipeline/postgres_pipeline/README.md`](pipeline/postgres_pipeline/README.md) for the project overview, architecture, setup instructions, and implementation details.
-* **Assignment 2:** See [`pipeline/README.md`](pipeline/README.md) for the project overview, architecture, setup instructions, and implementation details.
 
 Please refer to the respective README files for detailed information about each assignment.
