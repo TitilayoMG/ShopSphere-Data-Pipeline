@@ -1,4 +1,4 @@
-# ShopSphere | Data Engineering Projects
+# ShopSphere | Data Engineering Project
 
 ## Overview
 
@@ -39,6 +39,7 @@ Key Engineering Concepts:
 
 Detailed Documentation: [`ShopSphere ETL Pipeline`](pipeline/postgres_pipeline/README.md)
 
+---
 ### 2. Multi-Pipeline Docker Execution Framework
 
 This implementation explores how multiple independent data pipelines can be packaged and executed through a single Docker image.
@@ -81,6 +82,7 @@ Python | Pipeline development and data processing
 Docker | Application containerisation
 Docker Compose | Local infrastructure orchestration
 
+Basic Architecture
 
 ```mermaid
 flowchart LR
