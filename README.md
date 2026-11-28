@@ -188,4 +188,4 @@ These implementations demonstrate practical application of core data engineering
 
 
 
-Please refer to the respective README files for detailed information about each assignment.
+Please refer to the respective README files for detailed information about each project.
