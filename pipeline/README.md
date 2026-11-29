@@ -69,6 +69,7 @@ shopsphere/
 |   │   │   │   ├── expectations/
 |   │   │   │   ├── plugins/
 |   │   │   │   ├── uncommitted/
+|   │   │   │   ...
 │   │   ├── __init__.py
 │   │   ├── data_validation_gx.py
 │   │   ├── extract.py
