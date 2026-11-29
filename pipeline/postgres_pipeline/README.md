@@ -350,15 +350,12 @@ Always run the pipeline together with the other services using Docker Compose so
 
 ## 14. limitations of this project
 
-- **`Data integrity`** the load stage can't handle updates
-load_postgres(), load_mongodb(), and load_api() all use COPY ... FROM STDIN with no ON CONFLICT / upsert logic. Combined with the fact that extraction re-pulls any row whose updated_at (or _id) has changed.
-
 - **`No true schema flexibility`** 
 Everything about which columns need casting, renaming, or null-handling is hardcoded per table name inside transform.py (e.g. products.brand, customer_sessions event flattening). config.json only declares which tables/collections/endpoints exist — adding a new table means writing new Python, not editing config. Tables without an explicit branch are either passed through unchanged (Postgres) or dropped with a warning (Mongo/API), silently.
 
- **`No deletes / no CDC`** 
+- **`No deletes / no CDC`** 
 The pipeline only extracts inserts and updates via updated_at / _id watermarks. Hard deletes in the source systems are never reflected in the warehouse — there's no soft-delete flag, no tombstone record, no periodic full reconciliation.
 
- **`Scalability constraints`** 
+- **`Scalability constraints`** 
 Fully sequential: one source at a time, one table at a time, one file at a time — no parallelism anywhere in main.py or the loaders.
 Each Parquet file is loaded entirely into a pandas DataFrame in memory (pd.read_parquet on the full buffer) — large exploded tables like shipments (nested events arrays) could get memory-heavy with no chunking safeguard at transform/load time.
