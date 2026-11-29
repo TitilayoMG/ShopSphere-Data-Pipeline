@@ -43,33 +43,71 @@ run any of them by name.
 
 ---
 
-## Repository
+## Project Structure
 
 ```text
-.        
-├── pipelines/
+shopsphere/
+├── .github/
+│   └── workflows/
+│       ├── cd.yml
+│       └── ci.yml
+├── docs/
+│   ├── api_documentation.md
+│   ├── architecture.md
+│   ├── source_data_dictionary.md
+│   └── warehouse_requirements.md
+├── infrastructure/
+│   ├── mock_api/
+│   ├── mongodb_source/
+│   ├── postgres_source/
+│   ├── warehouse/
+├── pipeline/
+│   ├── postgres_pipeline/
+│   |   ├── great_expectations/
+|   │   │   ├── gx/
+|   │   │   │   ├── checkpoints/
+|   │   │   │   ├── expectations/
+|   │   │   │   ├── plugins/
+|   │   │   │   ├── uncommitted/
+│   │   ├── __init__.py
+│   │   ├── data_validation_gx.py
+│   │   ├── extract.py
+│   │   ├── load.py
+│   │   ├── main.py
+│   │   ├── README.md
+│   │   ├── source_data.txt
+│   │   ├── transform.py
+│   ├── shipment_pipeline/
+│   │   ├── extract.py
+│   │   ├── load.py
+│   │   ├── main.py
+│   │   └── transform.py
 │   ├── __init__.py
-│   ├── postgres_pipeline/  
-│   └── shipment_pipeline/     
-│       ├── __init__.py
-│       ├── main.py            
-│       ├── extract.py
-│       ├── transform.py
-│       └── load.py
-|   ├── Dockerfile
-│   └── entrypoint.sh  
-|
+│   ├── config.json
+│   ├── config2.json
+│   ├── Dockerfile
+│   ├── entrypoint.sh
+│   ├── README.md
+│   ├── requirements.txt
+│   ├── requirements-dev.txt
+│   └── utils.py
 ├── tests/
-│   ├── test_api_transformation.py       
-│   └── test_extract.py     
-├── requirements.txt
-├── .env.example
-└── README.md
+│   ├── __init__.py
+│   ├── conftest.py
+│   ├── requirements.txt
+│   ├── test_api_transformation.py
+│   ├── ...
+├── .env
+├── .gitignore
+├── task1.md
+├── task2.md
+├── docker-compose.yml
+├── README.md
+├── run_pipeline.sh
+└── shopsphere_watermark.json
 ```
 
-Everything a pipeline needs to run lives under `pipelines/`. The entrypoint
-never reaches outside that directory, which is what makes path-traversal
-protection straightforward 
+Everything a pipeline needs to run lives under `pipelines/`. The entrypoint never reaches outside that directory, which is what makes path-traversal protection straightforward 
 
 ---
 
