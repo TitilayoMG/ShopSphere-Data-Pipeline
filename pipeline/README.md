@@ -8,7 +8,7 @@ separately inside each pipeline's own folder.
 ## Table of Contents
 
 - [Available Pipelines](#available-pipelines)
-- [Repository](#repository--image-layout)
+- [Project Structure](#project-structure)
 - [Pipeline Entry-Point Convention](#pipeline-entry-point-convention)
 - [How Pipeline Selection Works](#how-pipeline-selection-works)
 - [Building the Image](#building-the-image)
